@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>报价单 · {{客户名}}</title>
+<style>
+  :root{
+    --ink:#1b1a17; --ink2:#4a4741; --ink3:#7d7870;
+    --line:#dcd7cd; --paper:#fffdf9; --soft:#f5f2ea; --accent:#b4472e; --green:#3f6b52;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:#e9e6df; color:var(--ink);
+    font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",Georgia,serif;
+    font-size:15px; line-height:1.8;
+  }
+  .toolbar{
+    position:sticky; top:0; z-index:10; background:var(--ink); color:#fff; padding:10px 18px;
+    display:flex; gap:14px; align-items:center; font-family:"Noto Sans SC",system-ui,sans-serif; font-size:12.5px;
+  }
+  .toolbar strong{color:#f6dfa8;}
+  .toolbar span{color:#b9b4aa; font-size:11.5px;}
+  .toolbar button{
+    margin-left:auto; background:#fff; color:var(--ink); border:0; padding:6px 16px;
+    font-family:inherit; font-size:12.5px; cursor:pointer; border-radius:2px;
+  }
+  .page{
+    width:794px; min-height:1000px; margin:24px auto; background:var(--paper);
+    padding:60px 64px 48px; box-shadow:0 4px 24px rgba(0,0,0,.12);
+  }
+  .ph{background:#fdf0ec; color:var(--accent); padding:0 4px; border-radius:2px; font-family:"Noto Sans SC",system-ui,sans-serif; font-size:.94em;}
+  .hint{
+    background:#fdf6e3; border:1px dashed #d9c48a; padding:8px 12px; margin-bottom:24px;
+    font-family:"Noto Sans SC",system-ui,sans-serif; font-size:11.5px; color:#8a6417; line-height:1.7;
+  }
+  header{border-bottom:2.5px solid var(--ink); padding-bottom:14px; margin-bottom:26px;}
+  .k{font-family:"Noto Sans SC",system-ui,sans-serif; font-size:10px; letter-spacing:.3em; color:var(--accent); margin-bottom:9px;}
+  h1{font-size:24px; margin:0 0 8px; line-height:1.35;}
+  .sub{color:var(--ink2); font-size:13px; margin:0;}
+  .meta{display:flex; gap:24px; margin-top:12px; font-family:"Noto Sans SC",system-ui,sans-serif; font-size:11px; color:var(--ink3); flex-wrap:wrap;}
+
+  table{width:100%; border-collapse:collapse; font-family:"Noto Sans SC",system-ui,sans-serif; font-size:12.5px; margin-bottom:8px;}
+  th{text-align:left; padding:9px 9px; border-bottom:1.5px solid var(--ink); font-size:11.5px;}
+  th.r,td.r{text-align:right;}
+  td{padding:11px 9px; border-bottom:1px solid var(--line); vertical-align:top;}
+  .price{font-size:17px; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .muted{color:var(--ink3); font-size:11.5px;}
+  .rec{background:#faf8f2;}
+  .rec-tag{
+    display:inline-block; background:var(--accent); color:#fff; font-size:10px;
+    padding:1px 7px; border-radius:2px; margin-left:6px; vertical-align:middle; letter-spacing:.05em;
+  }
+  h2.s{
+    font-size:14.5px; margin:26px 0 10px; font-family:"Noto Sans SC",system-ui,sans-serif;
+    font-weight:700; padding-bottom:5px; border-bottom:1px solid var(--line);
+  }
+  h2.s i{font-style:normal; color:var(--accent); margin-right:7px; font-size:11.5px;}
+  ul{padding-left:20px; margin:0 0 12px; font-family:"Noto Sans SC",system-ui,sans-serif; font-size:12.5px; line-height:1.8;}
+  li{margin-bottom:4px;}
+  .no li{color:var(--ink3);}
+  .promise{
+    background:var(--ink); color:#fff; padding:16px 20px; margin:18px 0 0;
+    font-size:14px; line-height:1.75;
+  }
+  .promise b{color:#f6dfa8;}
+  .pay{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line);
+    border:1px solid var(--line); margin-top:10px;
+  }
+  .pay div{background:#fff; padding:12px 14px; font-family:"Noto Sans SC",system-ui,sans-serif;}
+  .pay .l{font-size:10.5px; color:var(--ink3); letter-spacing:.08em; margin-bottom:4px;}
+  .pay .v{font-size:13px; font-weight:700;}
+  footer{
+    margin-top:30px; padding-top:12px; border-top:1px solid var(--line);
+    font-family:"Noto Sans SC",system-ui,sans-serif; font-size:10.5px; color:var(--ink3); line-height:1.7;
+  }
+  @media print{
+    body{background:#fff;}
+    .toolbar,.hint{display:none !important;}
+    .page{width:auto; margin:0; padding:0; box-shadow:none;}
+    .ph{background:none; color:inherit; padding:0;}
+    @page{size:A4; margin:16mm 15mm;}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <strong>报价单模板</strong>
+  <span>三档锚定 · 只降档不降价</span>
+  <button onclick="window.print()">导出 PDF</button>
+</div>
+
+<div class="page">
+
+  <div class="hint">
+    用法：先发「体检报告」，再发这张。报价单<b>不要主动附在报告里</b>——用嘴说，写下来会被转发和比价。<br>
+    纪律：客户砍价时，<b>只改「不含什么」，不改价格数字</b>。价格是你未来 20 个客户的锚，动一次塌一次。
+  </div>
+
+  <header>
+    <div class="k">QUOTATION · 报价单</div>
+    <h1>{{客户名}} · AI 流程搭建报价</h1>
+    <p class="sub">基于 {{日期}} 的流程体检结论，以下是三个可选范围。任选其一即可开工。</p>
+    <div class="meta">
+      <span>报价日期：<span class="ph">{{日期}}</span></span>
+      <span>有效期：<span class="ph">7 天</span></span>
+      <span>报价人：<span class="ph">{{你的名字}}</span></span>
+    </div>
+  </header>
+
+  <table>
+    <thead>
+      <tr><th style="width:19%">方案</th><th style="width:47%">包含什么</th><th class="r" style="width:17%">价格</th><th class="r" style="width:17%">交付周期</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>单点版</b><div class="muted">先验证有没有用</div></td>
+        <td>1 条流程搭建（{{节点名}}）<br>流程图 1 张<br>录屏说明 5 分钟<br>3 天答疑</td>
+        <td class="r"><span class="price">¥800</span></td>
+        <td class="r">3 天</td>
+      </tr>
+      <tr class="rec">
+        <td><b>标准版</b><span class="rec-tag">建议</span><div class="muted">覆盖体检里 3 个节点</div></td>
+        <td>3 条流程搭建（{{节点1/2/3}}）<br>流程图 3 张 + 一页总览<br>录屏说明 3 段<br>7 天答疑 + 1 次复盘</td>
+        <td class="r"><span class="price">¥1,980</span></td>
+        <td class="r">5–7 天</td>
+      </tr>
+      <tr>
+        <td><b>陪跑版</b><div class="muted">含后续调整</div></td>
+        <td>标准版全部内容<br>30 天内每月新增 1 条流程<br>随时答疑（工作时段）</td>
+        <td class="r"><span class="price">¥1,980<br><span style="font-size:11px;font-weight:400;color:#7d7870">+ ¥1,480/月</span></span></td>
+        <td class="r">持续</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="s"><i>①</i>不包含什么（写清楚，比写包含什么更重要）</h2>
+  <ul class="no">
+    <li>不包含内容创作本身——流程负责「搬运和改写」，不负责「想出好选题」。</li>
+    <li>不包含第三方工具的订阅费（模型 API、自动化平台等，通常 ¥0–200/月，由你直接付给平台）。</li>
+    <li>不包含平台账号运营、发布、涨粉——不承诺任何流量或转化结果。</li>
+    <li>不包含超出上述节点数量的新增需求，新增按 ¥400/条另计。</li>
+  </ul>
+
+  <h2 class="s"><i>②</i>你需要的配合（不配合会延期，不算我违约）</h2>
+  <ul>
+    <li>提供 10–20 篇过往内容作为风格样本；</li>
+    <li>开通相关工具的账号（我远程指导，10 分钟）；</li>
+    <li>搭建完成后 48 小时内做一次真实使用验收。</li>
+  </ul>
+
+  <div class="promise">
+    <b>一句承诺：</b>交付后 7 天内，如果按说明书跑一遍，实际节省时间低于体检报告里写的一半，<b>全额退款，流程你留着</b>。
+  </div>
+
+  <h2 class="s"><i>③</i>付款方式</h2>
+  <div class="pay">
+    <div><div class="l">首付</div><div class="v">50%</div></div>
+    <div><div class="l">验收后</div><div class="v">50%</div></div>
+    <div><div class="l">方式</div><div class="v">{{微信 / 支付宝 / 对公}}</div></div>
+  </div>
+
+  <footer>
+    本报价基于体检报告结论，范围固定、价格固定。新增需求另行报价，不在本单范围内。<br>
+    {{你的名字}} · {{联系方式}} · 报价单编号 {{Q-2026-001}}
+  </footer>
+
+</div>
+</body>
+</html>

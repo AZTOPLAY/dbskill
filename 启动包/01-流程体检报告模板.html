@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 流程体检报告 · {{客户名}}</title>
+<style>
+  :root{
+    --ink:#1b1a17; --ink2:#4a4741; --ink3:#7d7870;
+    --line:#dcd7cd; --paper:#fffdf9; --soft:#f5f2ea;
+    --accent:#b4472e; --green:#3f6b52;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:#e9e6df; color:var(--ink);
+    font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",Georgia,serif;
+    font-size:15px; line-height:1.8;
+  }
+  .toolbar{
+    position:sticky; top:0; z-index:10; background:var(--ink); color:#fff;
+    padding:10px 18px; display:flex; gap:14px; align-items:center;
+    font-family:"Noto Sans SC",system-ui,sans-serif; font-size:12.5px;
+  }
+  .toolbar strong{color:#f6dfa8; letter-spacing:.05em;}
+  .toolbar span{color:#b9b4aa; font-size:11.5px;}
+  .toolbar button{
+    margin-left:auto; background:#fff; color:var(--ink); border:0; padding:6px 16px;
+    font-family:inherit; font-size:12.5px; cursor:pointer; border-radius:2px;
+  }
+  .page{
+    width:794px; min-height:1123px; margin:24px auto; background:var(--paper);
+    padding:64px 68px 56px; box-shadow:0 4px 24px rgba(0,0,0,.12); position:relative;
+  }
+  .fill-hint{
+    background:#fdf6e3; border:1px dashed #d9c48a; padding:8px 12px; margin-bottom:26px;
+    font-family:"Noto Sans SC",system-ui,sans-serif; font-size:11.5px; color:#8a6417; line-height:1.7;
+  }
+  .ph{
+    background:#fdf0ec; color:var(--accent); padding:0 4px; border-radius:2px;
+    font-family:"Noto Sans SC",system-ui,sans-serif; font-size:.94em;
+  }
+  header.rp{border-bottom:2.5px solid var(--ink); padding-bottom:16px; margin-bottom:32px;}
+  .rp-kicker{
+    font-family:"Noto Sans SC",system-ui,sans-serif; font-size:10px; letter-spacing:.3em;
+    color:var(--accent); margin-bottom:10px;
+  }
+  h1.rp{font-size:26px; margin:0 0 10px; line-height:1.35; font-weight:700;}
+  .rp-sub{color:var(--ink2); font-size:13.5px; margin:0;}
+  .rp-meta{
+    display:flex; gap:26px; margin-top:14px; font-family:"Noto Sans SC",system-ui,sans-serif;
+    font-size:11px; color:var(--ink3); flex-wrap:wrap;
+  }
+  h2.s{
+    font-size:15px; margin:30px 0 12px; font-family:"Noto Sans SC",system-ui,sans-serif;
+    font-weight:700; letter-spacing:.04em; padding-bottom:5px; border-bottom:1px solid var(--line);
+  }
+  h2.s i{
+    font-style:normal; color:var(--accent); margin-right:8px; font-size:12px;
+  }
+  p{margin:0 0 12px;}
+  .concl{
+    background:var(--soft); border-left:3px solid var(--accent); padding:16px 20px;
+    font-size:16px; line-height:1.75; margin:0 0 6px;
+  }
+  .concl b{color:var(--accent);}
+  table{width:100%; border-collapse:collapse; font-family:"Noto Sans SC",system-ui,sans-serif; font-size:12.5px;}
+  th{text-align:left; padding:7px 8px; border-bottom:1.5px solid var(--ink); font-size:11.5px; letter-spacing:.03em;}
+  td{padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top;}
+  td.r,th.r{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  tr.total td{border-bottom:2px solid var(--ink); font-weight:700; background:#faf8f2;}
+  .node{
+    border:1px solid var(--line); border-radius:2px; padding:14px 16px; margin-bottom:12px; background:#fff;
+  }
+  .node-h{display:flex; align-items:baseline; gap:10px; margin-bottom:8px;}
+  .node-h .n{
+    font-family:"Noto Sans SC",system-ui,sans-serif; font-size:10px; background:var(--ink);
+    color:#fff; padding:1px 7px; border-radius:2px; letter-spacing:.08em;
+  }
+  .node-h .t{font-weight:700; font-size:14.5px;}
+  .node-h .lv{
+    margin-left:auto; font-family:"Noto Sans SC",system-ui,sans-serif; font-size:10.5px;
+    color:var(--ink3); white-space:nowrap;
+  }
+  .node dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 10px;
+    font-family:"Noto Sans SC",system-ui,sans-serif; font-size:12.5px;}
+  .node dt{color:var(--ink3); font-size:11.5px;}
+  .node dd{margin:0;}
+  .honest{
+    border:1px dashed var(--green); background:#f2f7f3; padding:16px 20px; margin:8px 0 0;
+  }
+  .honest h3{
+    margin:0 0 8px; font-size:13.5px; color:var(--green);
+    font-family:"Noto Sans SC",system-ui,sans-serif; letter-spacing:.03em;
+  }
+  .honest ul{margin:0; padding-left:18px; font-family:"Noto Sans SC",system-ui,sans-serif; font-size:12.5px;}
+  .honest li{margin-bottom:5px;}
+  .next{
+    background:var(--ink); color:#fff; padding:18px 20px; margin-top:8px;
+  }
+  .next h3{margin:0 0 8px; font-size:13px; letter-spacing:.08em; color:#f6dfa8;
+    font-family:"Noto Sans SC",system-ui,sans-serif;}
+  .next p{margin:0; font-size:13.5px; line-height:1.75; color:#eee;}
+  .next b{color:#fff;}
+  footer.rp{
+    margin-top:34px; padding-top:12px; border-top:1px solid var(--line);
+    font-family:"Noto Sans SC",system-ui,sans-serif; font-size:10.5px; color:var(--ink3); line-height:1.7;
+  }
+  @media print{
+    body{background:#fff;}
+    .toolbar,.fill-hint{display:none !important;}
+    .page{width:auto; min-height:0; margin:0; padding:0; box-shadow:none;}
+    .ph{background:none; color:inherit; padding:0;}
+    @page{size:A4; margin:16mm 15mm;}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <strong>流程体检报告模板</strong>
+  <span>把 {{占位符}} 替换成真实内容 · 导出 PDF 后发给客户</span>
+  <button onclick="window.print()">导出 PDF</button>
+</div>
+
+<div class="page">
+
+  <div class="fill-hint">
+    使用方式：① 访谈录音转写后，交给 AI 按「05-AI交付SOP」里的提示词生成填充内容；② 或手工替换所有 <span class="ph">{{…}}</span> 标记；③ 删掉本提示块与工具栏，再导出 PDF。<br>
+    写作纪律：<b>每条结论都要带数字</b>；<b>不要写「赋能、闭环、抓手、全链路」</b>；<b>必须保留第 ④ 节（你不需要 AI 的地方）</b>——这一节是这份报告能被转介绍的原因。
+  </div>
+
+  <header class="rp">
+    <div class="rp-kicker">AI WORKFLOW CHECKUP · 流程体检报告</div>
+    <h1 class="rp">{{客户名}} 的流程体检：每天可以拿回来的 {{月省小时}} 小时</h1>
+    <p class="rp-sub">基于 30 分钟访谈与公开信息整理。所有时间估算均为保守值，实际节省通常高于此数。</p>
+    <div class="rp-meta">
+      <span>客户：<span class="ph">{{客户名}}</span></span>
+      <span>行业：<span class="ph">{{行业}}</span></span>
+      <span>访谈日期：<span class="ph">{{日期}}</span></span>
+      <span>顾问：<span class="ph">{{你的名字}}</span></span>
+    </div>
+  </header>
+
+  <div class="concl">
+    <b>一句话结论：</b>{{你现在每月在「{{主要重复环节}}」上花掉约 {{月耗时}} 小时，其中 {{可省小时}} 小时是纯规则劳动，不需要你的判断力。这三步可以合并成一条流程，做完大约省下 {{月省小时}} 小时/月，相当于每月多出 {{折合工作日}} 个工作日。}}
+  </div>
+
+  <h2 class="s"><i>①</i>你现在的时间花在哪</h2>
+  <table>
+    <thead>
+      <tr><th>环节</th><th class="r">频次</th><th class="r">单次耗时</th><th class="r">月耗时</th><th>必须你本人做吗</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>{{环节A，如：选题}}</td><td class="r">{{每天}}</td><td class="r">{{30 min}}</td><td class="r">{{15 h}}</td><td>是，需要判断</td></tr>
+      <tr><td>{{环节B，如：初稿}}</td><td class="r">{{每天}}</td><td class="r">{{60 min}}</td><td class="r">{{30 h}}</td><td>是，但可加速</td></tr>
+      <tr><td>{{环节C，如：三平台改写}}</td><td class="r">{{每天}}</td><td class="r">{{40 min}}</td><td class="r">{{20 h}}</td><td>否，纯规则</td></tr>
+      <tr><td>{{环节D，如：配图与排版}}</td><td class="r">{{每周3次}}</td><td class="r">{{25 min}}</td><td class="r">{{5 h}}</td><td>否，纯规则</td></tr>
+      <tr class="total"><td>合计</td><td class="r">—</td><td class="r">—</td><td class="r">{{70 h}}</td><td>{{35 h 属于规则劳动}}</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="s"><i>②</i>三个可以自动化的节点</h2>
+
+  <div class="node">
+    <div class="node-h"><span class="n">节点 1</span><span class="t">{{一稿多平台改写}}</span><span class="lv">难度 低 · 建议先做</span></div>
+    <dl>
+      <dt>现在</dt><dd>{{你写完公众号长文后，再手工改小红书、微博、视频口播三版，每次 40 分钟，改到第三版已经不想检查。}}</dd>
+      <dt>改造后</dt><dd>{{一次提交长文，自动输出 4 个平台的版本 + 各平台标题 + 封面文案，你只需要在这个基础上改 10%。}}</dd>
+      <dt>预计节省</dt><dd>{{约 18 小时/月}}</dd>
+      <dt>前提</dt><dd>{{需要 10–20 篇过往内容作为风格样本，一次配置，长期复用。}}</dd>
+    </dl>
+  </div>
+
+  <div class="node">
+    <div class="node-h"><span class="n">节点 2</span><span class="t">{{素材库自动归档与检索}}</span><span class="lv">难度 中 · 建议第二做</span></div>
+    <dl>
+      <dt>现在</dt><dd>{{素材散在微信收藏、备忘录、飞书文档里，写东西时要翻 20 分钟找一个案例。}}</dd>
+      <dt>改造后</dt><dd>{{一条链接或一段文字丢进去，自动打标签入库；写稿时用一句话就能调出相关素材和出处。}}</dd>
+      <dt>预计节省</dt><dd>{{约 8 小时/月}}</dd>
+      <dt>前提</dt><dd>{{需要先定标签体系，否则库建起来也没法用。}}</dd>
+    </dl>
+  </div>
+
+  <div class="node">
+    <div class="node-h"><span class="n">节点 3</span><span class="t">{{发布前自检}}</span><span class="lv">难度 低 · 可顺手做</span></div>
+    <dl>
+      <dt>现在</dt><dd>{{靠记忆检查标题长度、话题标签、违规词、封面尺寸，偶尔发出去才发现问题再删。}}</dd>
+      <dt>改造后</dt><dd>{{发布前跑一遍清单，输出「能发 / 需改 3 处」的结论，附具体修改建议。}}</dd>
+      <dt>预计节省</dt><dd>{{约 4 小时/月，以及避免删稿重发的隐性损失}}</dd>
+      <dt>前提</dt><dd>{{无，最快见效。}}</dd>
+    </dl>
+  </div>
+
+  <h2 class="s"><i>③</i>你现在其实不需要 AI 的地方</h2>
+  <div class="honest">
+    <h3>写在这里，是因为省错地方比不省更贵</h3>
+    <ul>
+      <li><b>{{选题判断}}</b>——你的选题直觉是账号唯一的护城河，交给模型会把账号做成平均值。</li>
+      <li><b>{{与客户/粉丝的一对一沟通}}</b>——这是信任产生的地方，自动化会直接损伤转化。</li>
+      <li><b>{{定价与商务谈判}}</b>——涉及你的利益边界，不能外包给一个不会替你还价的系统。</li>
+      <li><b>{{个人经历类内容}}</b>——你的具体故事是别人抄不走的，模型写出来会像通稿。</li>
+    </ul>
+  </div>
+
+  <h2 class="s"><i>④</i>优先级与下一步</h2>
+  <p><b>建议顺序：节点 1 → 节点 3 → 节点 2。</b>{{理由：节点 1 省时最多且不依赖任何前置整理；节点 3 半小时能做完，先拿到一次「确实有用」的体感；节点 2 要动标签体系，放在你确认这套东西真的能用之后再做，避免建了一个没人查的库。}}</p>
+  <p style="font-family:'Noto Sans SC',system-ui,sans-serif;font-size:12.5px;color:#7d7870;margin-top:-4px">如果只做一件：先做节点 1。它一个月能拿回 {{18}} 小时，相当于 {{2}} 个工作日。</p>
+
+  <div class="next">
+    <h3>下一步（如果你想让我直接做）</h3>
+    <p>节点 1 的完整搭建：<b>{{3 个工作日}}</b>交付可运行的流程 + 流程图 + 5 分钟录屏说明 + 7 天答疑。做完当天你就能用它跑一篇内容验证。<b>如果跑不出报告里写的时间节省，全额退款。</b></p>
+  </div>
+
+  <footer class="rp">
+    本报告基于 {{日期}} 的 30 分钟访谈整理，时间估算为经验值，实际结果受内容量、工具订阅与使用习惯影响。报告内不包含任何未告知的推广内容，所推荐工具与本人无利益关系。<br>
+    {{你的名字}} · {{联系方式}} · 报告版本 v1.0
+  </footer>
+
+</div>
+</body>
+</html>

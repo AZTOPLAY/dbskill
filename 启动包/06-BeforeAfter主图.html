@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Before / After 主图（1080×1080）</title>
+<style>
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#ddd9d0; min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:24px; font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  .tip{
+    font-size:12px; color:#6b665e; margin-bottom:14px; letter-spacing:.04em; text-align:center; line-height:1.7;
+  }
+  .tip b{color:#b4472e;}
+  .canvas{
+    width:1080px; height:1080px; background:#fffdf9; position:relative;
+    padding:74px 76px 64px; display:flex; flex-direction:column;
+    box-shadow:0 10px 50px rgba(0,0,0,.22);
+    transform-origin:center;
+  }
+  @media (max-width:1160px){ .canvas{transform:scale(.62); margin:-205px 0;} }
+  @media (max-width:720px){ .canvas{transform:scale(.36); margin:-345px 0;} }
+
+  .top{display:flex; align-items:baseline; gap:16px; border-bottom:3px solid #1b1a17; padding-bottom:20px;}
+  .top .k{font-size:19px; letter-spacing:.24em; color:#b4472e; font-weight:700;}
+  .top .s{margin-left:auto; font-size:17px; color:#8b857a; letter-spacing:.06em;}
+
+  .headline{margin:38px 0 6px; font-size:74px; font-weight:900; line-height:1.16; letter-spacing:-.02em; color:#1b1a17;}
+  .headline em{font-style:normal; color:#b4472e;}
+  .subline{font-size:22px; color:#6b665e; letter-spacing:.02em; margin-bottom:40px;}
+
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:0; flex:1; align-items:stretch;}
+  .col{padding:0 34px; display:flex; flex-direction:column;}
+  .col:first-child{padding-left:0; border-right:1px solid #dcd7cd;}
+  .col:last-child{padding-right:0;}
+
+  .tag{font-size:16px; letter-spacing:.18em; font-weight:700; margin-bottom:22px;}
+  .tag.before{color:#8b857a;}
+  .tag.after{color:#3f6b52;}
+
+  .step{display:flex; gap:14px; margin-bottom:20px; align-items:flex-start;}
+  .step .dot{
+    width:27px; height:27px; border-radius:50%; flex-shrink:0; margin-top:4px;
+    font-size:14px; font-weight:700; display:flex; align-items:center; justify-content:center;
+  }
+  .step .dot.b{background:#ece8df; color:#8b857a;}
+  .step .dot.a{background:#3f6b52; color:#fff;}
+  .step .tx{font-size:23px; line-height:1.5; color:#3c3934;}
+  .step .tx span{display:block; font-size:16px; color:#9a948a; margin-top:2px; letter-spacing:.03em;}
+
+  .auto{
+    background:#f2f7f3; border-left:4px solid #3f6b52; padding:14px 18px; margin:10px 0 18px;
+    font-size:18px; line-height:1.85; color:#33513f;
+  }
+  .auto b{color:#22452f;}
+
+  .big{font-size:52px; font-weight:900; margin-top:auto; letter-spacing:-.01em;}
+  .big.b{color:#a8a29a;}
+  .big.a{color:#b4472e;}
+  .big small{display:block; font-size:18px; font-weight:400; color:#8b857a; letter-spacing:.04em; margin-top:6px;}
+
+  .bottom{
+    border-top:1px solid #dcd7cd; margin-top:26px; padding-top:20px;
+    display:flex; justify-content:space-between; align-items:center; font-size:19px; color:#6b665e;
+  }
+  .bottom b{font-size:20px; color:#1b1a17;}
+</style>
+</head>
+<body>
+
+<div class="tip">截图保存为 1080×1080 图片 · 后台上传前把 <b>数字换成你自己的真实数字</b></div>
+
+<div class="canvas">
+
+  <div class="top">
+    <span class="k">内容生产流程</span>
+    <span class="s">一个人 / 三个平台</span>
+  </div>
+
+  <div class="headline">每天 2 小时<br>现在 <em>5 分钟</em></div>
+  <div class="subline">改的不是工具，是流程。</div>
+
+  <div class="cols">
+
+    <div class="col">
+      <div class="tag before">改之前 · 40 分钟/篇</div>
+      <div class="step"><div class="dot b">1</div><div class="tx">写完长文<span>已经花掉 60 分钟</span></div></div>
+      <div class="step"><div class="dot b">2</div><div class="tx">改成小红书版<span>拆段、加 emoji、换语气</span></div></div>
+      <div class="step"><div class="dot b">3</div><div class="tx">改成微博版<span>压到 140 字、加话题</span></div></div>
+      <div class="step"><div class="dot b">4</div><div class="tx">改成口播稿<span>重写开头、全部口语化</span></div></div>
+      <div class="step"><div class="dot b">5</div><div class="tx">配图 + 检查<span>尺寸、违禁词、标签</span></div></div>
+      <div class="big b">≈ 2 小时<small>而且想到就累，干脆不发</small></div>
+    </div>
+
+    <div class="col">
+      <div class="tag after">改之后 · 5 分钟/篇</div>
+      <div class="step"><div class="dot a">1</div><div class="tx">写完长文<span>这一步没变，也不该变</span></div></div>
+      <div class="step"><div class="dot a">2</div><div class="tx">丢进流程<span>一次提交，等 40 秒</span></div></div>
+      <div class="auto">
+        自动出：<b>4 个平台版本</b> + <b>12 个标题候选</b> + <b>封面文案</b><br>
+        并按各平台规则自检一遍
+      </div>
+      <div class="step"><div class="dot a">3</div><div class="tx">挑一版，改 10%<span>只改你觉得不对的地方</span></div></div>
+      <div class="big a">5 分钟<small>省下的其实不是时间，是「不想发」</small></div>
+    </div>
+
+  </div>
+
+  <div class="bottom">
+    <span>哪一步必须你本人做，哪一步只是必须有人做</span>
+    <b>把第二类挑出来，才有得省</b>
+  </div>
+
+</div>
+
+</body>
+</html>
